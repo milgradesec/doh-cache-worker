@@ -14,9 +14,9 @@
   "author": "milgradesec <38557680+milgradesec@users.noreply.github.com>",
   "license": "MIT",
   "devDependencies": {
-    "fast-check": "^4.11.0",
-    "prettier": "^3.10.2",
+    "fast-check": "^5.0.0",
+    "prettier": "^3.10.3",
     "typescript": "^7.0.2",
-    "wrangler": "^4.173.1"
+    "wrangler": "^4.175.0"
   }
 }

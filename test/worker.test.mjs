@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import worker from '../src/index.ts';
 
 const cacheableBytes = fc.uint8Array({ maxLength: 12_000, size: 'max' });
