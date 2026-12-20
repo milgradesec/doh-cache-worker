@@ -81,7 +81,7 @@ test(
           },
           body: new ReadableStream({
             start(controller) {
-              controller.enqueue(Uint8Array.from([0]));
+              controller.enqueue(Uint8Array.from([251]));
               controller.enqueue(Uint8Array.from([255]));
               controller.close();
             },
@@ -91,7 +91,7 @@ test(
 
         assert.equal(calls, 1);
         assert.equal(outbound.method, 'GET');
-        assert.equal(outbound.url, 'https://resolver.test/dns-query?dns=AP8');
+        assert.equal(outbound.url, 'https://resolver.test/dns-query?dns=-_8');
         assert.equal(outbound.headers.get('accept'), 'application/dns-message');
         assert.equal(outbound.headers.get('x-client'), null);
         assert.equal(outbound.bytes.length, 0);

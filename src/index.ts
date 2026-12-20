@@ -45,7 +45,10 @@ async function handleRequest(request: Request, env: Env): Promise<Response> {
     return fetch(request);
   }
 
-  const encodedBody = base64Encode(body);
+  const encodedBody = body.toBase64({
+    alphabet: 'base64url',
+    omitPadding: true,
+  });
 
   const url = new URL(`https://${env.DOH_ENDPOINT}`);
   url.searchParams.set('dns', encodedBody);
@@ -96,17 +99,4 @@ async function readCacheableBody(request: Request): Promise<Uint8Array | null> {
     offset += chunk.byteLength;
   }
   return bytes;
-}
-
-function base64Encode(buffer: Uint8Array): string {
-  const binaryString = buffer.reduce(
-    (str, byte) => str + String.fromCharCode(byte),
-    '',
-  );
-  const encoded = btoa(binaryString)
-    .replace(/\+/g, '-')
-    .replace(/\//g, '_')
-    .replace(/=/g, '');
-
-  return encoded;
 }
